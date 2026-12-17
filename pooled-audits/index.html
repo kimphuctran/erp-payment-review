@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should an ERP payment review list change? Evidence from pooled audits and limits on cyber losses · Under review</title>
+<style>
+:root{--ink:#102d40;--teal:#006e64;--muted:#526676;--line:#d7e0df;--bg:#f2f6f5;--bad:#b5432e;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.54 'Segoe UI',system-ui,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:white;border:1px solid #cfdcda;border-radius:6px;padding:9px 13px}button:hover,select:hover{background:#eaf6f2}a{color:var(--teal)}:focus-visible{outline:3px solid #da8d39;outline-offset:4px}
+.wrap{max-width:1170px;margin:auto;width:92%}header{background:#102d40;color:#fff;position:relative;overflow:hidden}
+.brand,.inline,.nav,.steps,.label{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{padding:26px 0 23px;font-size:.84rem;letter-spacing:.02em}.brand b{display:flex;align-items:center;gap:11px}.brand svg{width:28px;height:28px}
+.status{border:1px solid #719997;color:#d8f5ec;border-radius:24px;padding:5px 14px;display:flex;align-items:center;gap:8px}
+.status:before{content:'';height:7px;width:7px;border-radius:50%;background:#9de0c9}
+h1{font:500 clamp(31px,4vw,54px)/1.1 Georgia,serif;letter-spacing:-.034em;text-wrap:balance}
+h1 span{color:#b6dfd5;display:block;font-size:.69em;margin-top:7px;letter-spacing:-.018em}
+.by{margin:19px 0 0;color:#b8cad1;font-size:.94rem;padding-bottom:28px}.by b{color:white}
+nav{background:#fff;border-bottom:1px solid var(--line)}.nav{justify-content:flex-start;gap:32px;overflow:auto}
+.nav button{padding:18px 0 15px;box-shadow:none;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:620;color:var(--muted);white-space:nowrap}
+.nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+main{padding:30px 0 15px}.tag{font-weight:700;color:var(--teal);letter-spacing:.12em;font-size:.74rem;text-transform:uppercase;margin-bottom:5px}
+h2{font-size:clamp(23px,2.7vw,32px);line-height:1.23;letter-spacing:-.035em;font-weight:640;text-wrap:balance}
+.lede{max-width:880px;color:var(--muted);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:1.02fr 1.45fr;gap:18px}
+.box{min-width:0;padding:23px 25px;background:white;border-radius:12px;border:1px solid var(--line)}
+h3{font-size:1.08rem;line-height:1.3}.small,small{font-size:.86rem;color:var(--muted)}
+.label{font-weight:600;font-size:.94rem;margin-bottom:14px}output{font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;accent-color:var(--teal);height:20px}.steps{font-size:.76rem;color:var(--muted);margin-bottom:21px}
+dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e3e9e8;font-size:.91rem}
+dd{font-weight:670;font-variant-numeric:tabular-nums}.note{margin-top:16px;color:var(--muted);font-size:.88rem}
+#curve{display:block;width:100%;height:auto;margin:10px 0 0;overflow:visible}.charttitle{display:flex;gap:10px;align-items:center;justify-content:space-between}.charttitle span{font-size:.79rem;color:var(--muted)}
+.metric{font:600 2.1rem/1.2 'Segoe UI',system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--teal);display:block;margin:6px 0}
+.bad{color:var(--bad)!important}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:10px;background:var(--line);border:1px solid var(--line);overflow:hidden;margin-top:17px}
+.facts>div{background:#fff;padding:18px 22px}.result{font-weight:600;font-size:.94rem;margin-top:16px;padding:13px 17px;background:#e0efea;color:#105950;border-left:4px solid #268577}
+.result.bad{background:#fbefea;border-left-color:var(--bad)}.reset{font-size:.82rem;font-weight:600;padding:6px 12px}
+.controls{display:flex;gap:17px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.controls label{font-size:.91rem;font-weight:600;display:grid;gap:5px}
+select{min-width:175px}.tablebox{overflow:auto;padding:0;background:white;border:1px solid var(--line);border-radius:10px;margin-top:20px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:13px;border-bottom:1px solid #e6eceb}th:first-child,td:first-child{text-align:left;padding-left:18px}
+thead{color:#42586a;background:#e8efee;font-size:.82rem}tr:last-child td{border:0}tbody tr.pick{background:#e2f1eb;font-weight:650}
+.download{font-weight:600;font-size:.86rem;color:var(--teal);margin-top:17px}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:17px}summary{cursor:pointer;font-weight:640}details p{font-size:.92rem;color:var(--muted);max-width:880px;margin-top:10px}
+footer{padding:12px 0 40px;font-size:.82rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.facts>div{padding:14px}.metric{font-size:1.8rem}.box{padding:19px}.by{font-size:.84rem}.nav{gap:21px;font-size:.9rem}.wrap{width:91%}.label{font-size:.89rem}}
+@media(max-width:570px){.facts{grid-template-columns:1fr}.facts>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.metric{font-size:1.48rem}.brand{font-size:.74rem;padding-top:17px}.by{padding-bottom:20px}.nav{gap:15px;font-size:.79rem}.nav button{padding:15px 0 11px}.steps,.small,small{font-size:.8rem}.label{flex-wrap:wrap}.controls label,.controls select{width:100%}h1{font-size:32px}main{padding-top:20px}.charttitle span{display:none}.charttitle h3{font-size:1rem}.status{padding:4px 10px}}
+</style></head><body>
+<header><div class="wrap">
+<div class="brand"><b><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" stroke="#92d6c1"/><path d="M6 22L13 15L17 19L26 9" stroke="#92d6c1" stroke-width="2.2"/><path d="M18 9H26V17" stroke="#fff" stroke-width="2"/></svg>ERP payment review</b><span class="status">Under review</span></div>
+<h1>When should an ERP payment review list change? <span>Evidence from pooled audits and limits on cyber losses</span></h1>
+<p class="by"><b>Kim Phuc Tran</b> &nbsp; · &nbsp; Univ. Lille, ENSAIT, GEMTEX &nbsp; · &nbsp; Dong A University</p></div></header>
+<nav aria-label="Research views"><div class="wrap nav">
+<button data-page="exchange" aria-pressed="true">One exchange</button>
+<button data-page="audit" aria-pressed="false">Audit results</button>
+<button data-page="security" aria-pressed="false">Incident limits</button>
+</div></nav>
+<main class="wrap">
+<section id="exchange">
+<div class="tag">Worked example</div><h2>Should a critical supplier give up its review slot?</h2>
+<p class="lede">One in four incidents involves a critical supplier. The team prevents 70% of incidents overall. Change the gap between groups while holding that average fixed.</p>
+<div class="grid">
+<div class="box">
+<label class="label" for="gap">Critical minus ordinary success <output id="gapText" for="gap"></output></label>
+<input id="gap" type="range" min="-40" max="40" value="0" step="1" aria-describedby="gaphelp">
+<div class="steps"><span>−40 pp</span><span>Equal rates</span><span>+40 pp</span></div>
+<dl><div><dt>Ordinary supplier</dt><dd id="ord"></dd></div><div><dt>Critical supplier</dt><dd id="crit"></dd></div><div><dt>Pooled success rate</dt><dd>70%</dd></div></dl>
+<p class="note" id="gaphelp">An extra check costs €325 on the current payment and €65 on its replacement. Their expected exposures are €1,000 and €900. Gaps are in percentage points (pp).</p>
+</div>
+<div class="box">
+<div class="charttitle"><h3>Net gain from switching</h3><button class="reset" id="reset">Reset gap</button></div>
+<svg id="curve" role="img" viewBox="0 0 550 243" aria-label="Gain declines from 580 euros to minus 200 euros as the gap rises from minus 40 to plus 40 percentage points."></svg>
+<p class="small">The exchange breaks even at a gap of 19.49 percentage points.</p>
+</div></div>
+<div class="facts" aria-live="polite">
+<div><span class="small">Review costs saved</span><b class="metric">€260</b></div>
+<div><span class="small">Extra incident loss prevented</span><b class="metric" id="prevent"></b></div>
+<div><span class="small">Net gain from switching</span><b class="metric" id="net"></b></div>
+</div>
+<p id="verdict" class="result"></p>
+<details><summary>How the exchange is calculated</summary><p>Let t be the gap in proportions. Success is 0.70 − 0.25t for ordinary suppliers and 0.70 + 0.75t for critical suppliers. The added expected loss prevented is −70 − 975t euros. Adding the €260 review saving gives €190 − 975t. Mandatory controls remain in place.</p></details>
+</section>
+<section id="audit" hidden>
+<div class="tag">4,000 simulated batches · 80 independent replications</div>
+<h2>What does a pooled audit leave out?</h2>
+<p class="lede">Every scenario below has the same pooled verification rate of 70%. Each audit design uses 128 confirmed incidents. Select which group is easier to verify to see how the same decisions perform.</p>
+<div class="controls"><label>True success by supplier group<select id="world"><option value="same">Both groups 70%</option><option value="critical">Ordinary 60% · Critical 100%</option><option value="ordinary">Ordinary 80% · Critical 40%</option></select></label></div>
+<div class="tablebox"><table><thead><tr><th>Audit assumption</th><th>Mean gain</th><th>95% interval</th><th>Lists changed</th><th>Cost increases</th></tr></thead><tbody id="aRows"></tbody></table></div>
+<p class="note" id="auditNote" aria-live="polite"></p>
+<button class="download" id="auditCSV">Download audit results · CSV ↓</button>
+<details><summary>How to read the results</summary><p>A gap limit bounds the absolute difference between the two group success rates. The first five policies see only pooled data. The split policy uses 32 incidents for each of two routes and two supplier groups. The pooled policies keep decisions fixed across scenarios. Negative gain means higher expected cost. All means include unchanged batches.</p></details>
+</section>
+<section id="security" hidden>
+<div class="tag">Stable verification · 64 confirmed incidents per route</div>
+<h2>How much can expected incident loss increase?</h2>
+<p class="lede">Set a per-batch limit on extra expected incident loss. A value of zero requires evidence that a revision preserves the existing level of protection.</p>
+<div class="controls">
+<label>Payment amounts<select id="amounts"><option value="generated">Generated · 4,000 trials</option><option value="payments">Public ledger · 640 trials</option></select></label>
+<label>Incident limit<select id="limit"><option value="free">No limit</option><option value="100">100</option><option value="25">25</option><option value="0">0</option></select></label>
+</div>
+<div class="facts" aria-live="polite"><div><span class="small">Review costs saved</span><b class="metric" id="fees"></b></div><div><span class="small">Extra incident loss prevented</span><b class="metric" id="avoided"></b></div><div><span class="small">Mean net gain per batch</span><b class="metric" id="value"></b></div></div>
+<p class="result" id="secNote"></p>
+<div class="tablebox"><table><thead><tr><th>Limit</th><th>Lists changed</th><th>Higher incident loss</th><th>Net gain</th><th>95% interval</th></tr></thead><tbody id="gRows"></tbody></table></div>
+<p class="note" id="tiers"></p><button id="securityCSV" class="download">Download limit results · CSV ↓</button>
+<details><summary>Where do the amounts come from?</summary><p>The 219 positive Purchase Ledger amounts cover April to November 2025 in the <a href="https://www.great-aycliffe.gov.uk/wp-content/uploads/2025/12/2025-2026-Payments-over-500.pdf" rel="noopener" target="_blank">public expenditure disclosure</a> of Great Aycliffe Town Council. No information about its review practices or incidents is used. The comparison keeps the amounts and months fixed and simulates all other inputs. Currencies are separate scenario units.</p></details>
+</section>
+</main>
+<footer class="wrap">All incident and verification outcomes are simulated. Intervals measure Monte Carlo uncertainty across replications. This demonstration cannot approve payments.</footer>
+<script>
+const tables={"audit":[{"scenario":"same","method":"0.0","gain":26.278461641423064,"gain_lo":23.7685194717192,"gain_hi":28.78840381112693,"changed":0.11825000000000001,"harm":0.0},{"scenario":"same","method":"0.1","gain":10.713520105343619,"gain_lo":8.962392034410247,"gain_hi":12.464648176276992,"changed":0.04425,"harm":0.0},{"scenario":"same","method":"0.2","gain":5.065298183707745,"gain_lo":3.782582659657323,"gain_hi":6.3480137077581675,"changed":0.01925,"harm":0.0},{"scenario":"same","method":"0.4","gain":1.455117187025359,"gain_lo":0.8159656307979276,"gain_hi":2.0942687432527904,"changed":0.00525,"harm":0.0},{"scenario":"same","method":"1.0","gain":0.6678885507049475,"gain_lo":0.181599492962829,"gain_hi":1.1541776084470659,"changed":0.00225,"harm":0.0},{"scenario":"same","method":"split","gain":3.391717187579694,"gain_lo":2.3706561106439255,"gain_hi":4.412778264515462,"changed":0.012,"harm":0.0},{"scenario":"critical","method":"0.0","gain":-3.0109320669989756,"gain_lo":-4.12846883110888,"gain_hi":-1.8933953028890709,"changed":0.11825000000000001,"harm":0.07150000000000001},{"scenario":"critical","method":"0.1","gain":1.9141658890747908,"gain_lo":1.3565177716337053,"gain_hi":2.471814006515876,"changed":0.04425,"harm":0.011500000000000002},{"scenario":"critical","method":"0.2","gain":1.6591382468190665,"gain_lo":1.1863633375830522,"gain_hi":2.131913156055081,"changed":0.01925,"harm":0.00075},{"scenario":"critical","method":"0.4","gain":0.7087805039628146,"gain_lo":0.38489982950904505,"gain_hi":1.032661178416584,"changed":0.00525,"harm":0.0},{"scenario":"critical","method":"1.0","gain":0.357810341623678,"gain_lo":0.09570059456160479,"gain_hi":0.6199200886857512,"changed":0.00225,"harm":0.0},{"scenario":"critical","method":"split","gain":0.2974654585739492,"gain_lo":0.06246298749262211,"gain_hi":0.5324679296552762,"changed":0.0017500000000000003,"harm":0.0},{"scenario":"ordinary","method":"0.0","gain":55.567855349845104,"gain_lo":50.35463444653985,"gain_hi":60.78107625315036,"changed":0.11825000000000001,"harm":0.0},{"scenario":"ordinary","method":"0.1","gain":19.51287432161245,"gain_lo":16.3471415570221,"gain_hi":22.678607086202803,"changed":0.04425,"harm":0.0},{"scenario":"ordinary","method":"0.2","gain":8.471458120596429,"gain_lo":6.3134154116642485,"gain_hi":10.62950082952861,"changed":0.01925,"harm":0.0},{"scenario":"ordinary","method":"0.4","gain":2.201453870087903,"gain_lo":1.2390263525653407,"gain_hi":3.1638813876104654,"changed":0.00525,"harm":0.0},{"scenario":"ordinary","method":"1.0","gain":0.9779667597862172,"gain_lo":0.2624257361342277,"gain_hi":1.6935077834382066,"changed":0.00225,"harm":0.0},{"scenario":"ordinary","method":"split","gain":100.09495422416835,"gain_lo":86.41339684677737,"gain_hi":113.77651160155932,"changed":0.20275000000000004,"harm":0.0}],"guard":[{"design":"generated","delta":"0","gain":3.559404555969347,"gain_lo":1.155737633629061,"gain_hi":5.963071478309633,"cost":0.6449999999999999,"avoided":2.9144045559693468,"changed":0.00775,"security_harm":0.0},{"design":"generated","delta":"25","gain":5.932274549745185,"gain_lo":2.3914385992000273,"gain_hi":9.473110500290343,"cost":1.3450000000000002,"avoided":4.587274549745184,"changed":0.01525,"security_harm":0.0},{"design":"generated","delta":"100","gain":17.685449145878195,"gain_lo":12.071933852712224,"gain_hi":23.298964439044166,"cost":7.919999999999999,"avoided":9.765449145878197,"changed":0.0405,"security_harm":0.00225},{"design":"generated","delta":"free","gain":87.87361684007264,"gain_lo":79.44913960308172,"gain_hi":96.29809407706357,"cost":63.25999999999999,"avoided":24.613616840072645,"changed":0.21325000000000002,"security_harm":0.06224999999999999},{"design":"payments","delta":"0","gain":0.7253829999999966,"gain_lo":-0.5127799260892176,"gain_hi":1.9635459260892107,"cost":0.53125,"avoided":0.1941329999999965,"changed":0.003125,"security_harm":0.0},{"design":"payments","delta":"25","gain":10.445603273437497,"gain_lo":6.745353560612871,"gain_hi":14.145852986262122,"cost":7.6875,"avoided":2.7581032734374973,"changed":0.0734375,"security_harm":0.0046875},{"design":"payments","delta":"100","gain":74.99270469531248,"gain_lo":65.59396779075163,"gain_hi":84.39144159987333,"cost":74.5625,"avoided":0.4302046953124855,"changed":0.3359375,"security_harm":0.16875},{"design":"payments","delta":"free","gain":130.72930689843747,"gain_lo":117.84169581535853,"gain_hi":143.61691798151642,"cost":158.5625,"avoided":-27.833193101562518,"changed":0.5359375,"security_harm":0.3890625}],"common":[{"design":"generated","delta":"0","gain":26.121750016296318,"changed":0.06699999999999999},{"design":"generated","delta":"free","gain":118.59932404736647,"changed":0.3175},{"design":"payments","delta":"0","gain":3.532683054687497,"changed":0.0234375},{"design":"payments","delta":"free","gain":133.18201799999997,"changed":0.553125}]};
+const el=id=>document.getElementById(id);
+const num=(x,n=2)=>Math.abs(x).toLocaleString('en-GB',{minimumFractionDigits:n,maximumFractionDigits:n});
+const money=(x,c='€',d=2)=>(x<0?'−':'')+c+num(x,d);
+const count=(p,n)=>Math.round(p*n).toLocaleString('en-GB');
+const interval=(a,c='€')=>money(a.gain_lo,c)+' to '+money(a.gain_hi,c);
+function metric(id,value,c='€'){el(id).textContent=money(value,c);el(id).classList.toggle('bad',value<0)}
+function example(g){const t=g/100;return {o:70-g*.25,k:70+g*.75,h:-70-975*t,gain:190-975*t}}
+function render(){
+ const g=Number(el('gap').value),z=example(g);
+ el('gapText').textContent=(g>0?'+':g<0?'−':'')+Math.abs(g)+' pp';
+ el('ord').textContent=num(z.o)+'%';el('crit').textContent=num(z.k)+'%';
+ metric('prevent',z.h);metric('net',z.gain);
+ const x=t=>62+(t+40)*5.68,y=v=>19+(600-v)*.218;
+ const ink='#153447',teal='#00796a',red='#bb482d',soft='#627683';
+ const text=(a,b,s,col=soft,f=13,align='middle')=>'<text x="'+a+'" y="'+b+'" fill="'+col+'" text-anchor="'+align+'" font-size="'+f+'">'+s+'</text>';
+ const line=(a,b,c,d,colour,thick=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+colour+'" stroke-width="'+thick+'" stroke-dasharray="'+dash+'"/>';
+ let content='';
+ for(const m of [-200,0,200,400,600]){content+=line(62,y(m),517,y(m),m===0?'#899a9b':'#d8e3e2')+text(53,y(m)+4,money(m,'€',0),soft,13,'end')}
+ for(const v of [-40,-20,0,20,40])content+=text(x(v),216,(v>0?'+':'')+v);
+ const cross=190/9.75;
+ content+=text(289,240,'Success gap (percentage points)')+line(x(-40),y(580),x(cross),y(0),teal,3)+line(x(cross),y(0),x(40),y(-200),red,3);
+ const col=z.gain>=0?teal:red;
+ content+=line(x(g),y(z.gain),x(g),y(-200),soft,1,'4 4')+'<circle cx="'+x(g)+'" cy="'+y(z.gain)+'" r="6" fill="'+col+'" stroke="white" stroke-width="2"/>';
+ content+=text(x(g)+(g<20?12:-12),y(z.gain)-7,money(z.gain),col,15,g<20?'start':'end');
+ el('curve').innerHTML=content;
+ el('verdict').textContent=z.gain<=0?'Keep the current review. The switch does not reduce expected total cost.':z.h<0?'The switch saves money but increases expected incident loss. A zero incident limit would rule it out.':'The switch reduces expected total cost and preserves incident protection at these success rates.';
+ el('verdict').classList.toggle('bad',z.h<0)
+}
+function audit(){
+ let w=el('world').value,rows=tables.audit.filter(r=>r.scenario===w);
+ el('aRows').innerHTML=rows.map(r=>'<tr><td>'+(r.method==='split'?'Split by group':+r.method===0?'Assume equality':'Gap up to '+Math.round(100*r.method)+' pp')+'</td><td class="'+(r.gain<0?'bad':'')+'">'+money(r.gain)+'</td><td>'+interval(r)+'</td><td>'+count(r.changed,4000)+'</td><td>'+count(r.harm,4000)+'</td></tr>').join('');
+ el('auditNote').textContent='Assuming equality changes 473 lists in every scenario. In this scenario, '+count(rows[0].harm,4000)+' of these revisions raise expected total cost. Split audits change '+count(rows[5].changed,4000)+' lists.'
+}
+function guard(){
+ const ds=el('amounts').value,lim=el('limit').value,c=ds==='payments'?'£':'€',n=ds==='payments'?640:4000;
+ const rows=tables.guard.filter(r=>r.design===ds),z=rows.find(r=>r.delta===lim);
+ metric('fees',z.cost,c);metric('avoided',z.avoided,c);metric('value',z.gain,c);
+ el('secNote').textContent=count(z.changed,n)+' of '+n.toLocaleString('en-GB')+' lists change. Expected incident loss increases in '+count(z.security_harm,n)+' batches.';el('secNote').classList.toggle('bad',z.avoided<0);
+ el('gRows').innerHTML=rows.map(r=>'<tr class="'+(r===z?'pick':'')+'"><td>'+(r.delta==='free'?'No limit':c+r.delta)+'</td><td>'+count(r.changed,n)+'</td><td>'+count(r.security_harm,n)+'</td><td>'+money(r.gain,c)+'</td><td>'+interval(r,c)+'</td></tr>').join('');
+ const q=tables.common.find(r=>r.design===ds&&r.delta==='0'),ref=rows.find(r=>r.delta==='0');
+ el('tiers').textContent='With a zero limit, assuming one common incident probability within each risk tier increases revisions from '+count(ref.changed,n)+' to '+count(q.changed,n)+' among the same candidate lists. Mean net gain then reaches '+money(q.gain,c)+' per batch.'
+}
+function download(data,file){
+ const keys=Object.keys(data[0]);
+ const value=[keys.join(','),...data.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type:'text/csv;charset=utf-8'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-page]').forEach(v=>{el(v.dataset.page).hidden=v!==b;v.setAttribute('aria-pressed',String(v===b))})
+}));
+el('gap').addEventListener('input',render);el('reset').addEventListener('click',()=>{el('gap').value=0;render()});
+el('world').addEventListener('change',audit);
+for(const id of ['amounts','limit'])el(id).addEventListener('change',guard);
+el('auditCSV').addEventListener('click',()=>download(tables.audit,'audit-results.csv'));
+el('securityCSV').addEventListener('click',()=>download(tables.guard,'incident-limits.csv'));
+render();audit();guard();
+</script></body></html>

@@ -1,0 +1,12 @@
+manuscript,script,result_tables,unit_or_key
+Table 1 and Figure 1,heterogeneity.py,heterogeneity.csv and heterogeneity_worlds.csv,method is the allowed gap or split and scenario identifies the more effective group
+Table 2,audited.py,audit_stats.csv and audit_paired.csv,generated stable audit 64 with paired differences defined as shared minus comparator
+Table 3,threshold.py,threshold.csv and threshold_worlds.csv,training worlds 0 to 39 and test worlds 40 to 79
+Tables 4 and 5 and Figure 2,guard.py,guard.csv and guard_worlds.csv,delta is the incident limit and free means unrestricted
+Shared tier sensitivity,common_tiers.py,common.csv and common_worlds.csv,paired differences relative to independent incident intervals
+Break-even costs and Table 3,contrasts_extra.py,extra_contrasts.csv,per additional adjudicated positive for 50 future batches or per-batch gains
+Continuous-risk comparison,experiment.py,summary.csv and replications.csv and diagnostics.csv,unit budget corresponds to joint in this separate 40-world design
+Fresh audits in continuous-risk comparison,feedback.py,audit_summary.csv and audit_runs.csv,per_group is the number of positive cases in each route
+Timing,check_route.py,timing.csv,wall time in milliseconds
+Figures 1 and 2,plots.py,gap.pdf and limits.pdf,computed from analytical identities and result tables
+Supporting figures for the continuous experiment,figures.py,drift.pdf and frontier.pdf,ancillary illustrations
