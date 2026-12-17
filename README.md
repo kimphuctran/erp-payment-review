@@ -12,6 +12,12 @@ change is recommended only when a model-based lower bound on the expected
 gain is positive under the specified shared uncertainty budget. Review capacity,
 replacement limits and protection of critical suppliers are enforced.
 
+## Interface preview
+
+Screenshot of the running simulator with the default synthetic batch.
+
+![ERP review-list comparison, uncertainty budget and conditional gain](docs/images/payment-review.png)
+
 ## Interactive simulation
 
 Open `index.html` in a modern browser, or serve this directory with
