@@ -26,7 +26,11 @@ def contrasts():
     print('Paired contrasts saved. Frozen audit and primary estimates agree.')
 
 if __name__=='__main__':
-    for name in ('experiment.py','feedback.py','verify.py','figures.py','audited.py','heterogeneity.py','guard.py','check_route.py','threshold.py','common_tiers.py','contrasts_extra.py','plots.py'):
+    from time import perf_counter
+    start=perf_counter()
+    OUT.mkdir(exist_ok=True)
+    for name in ('experiment.py','feedback.py','verify.py','figures.py','audited.py','heterogeneity.py','guard.py','check_route.py','threshold.py','common_tiers.py','contrasts_extra.py','plots.py','geometry_plot.py','milp_checks.py','robustness.py','exact_tier.py','paired_limits.py','continuous_limits.py','extended.py','matched_timing.py','workflow.py','check_pair.py'):
         subprocess.run([sys.executable,str(Path(__file__).with_name(name))],check=True)
     contrasts()
 
+    print('Elapsed seconds',perf_counter()-start)

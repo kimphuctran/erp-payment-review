@@ -14,6 +14,7 @@ nodes.gap.value='0';
 nodes.amounts.value='generated';
 nodes.limit.value='free';
 nodes.world.value='same';
+nodes.cap.value='0';
 const document={getElementById:id=>nodes[id],querySelectorAll:()=>[]};
 const sandbox={document};
 vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],sandbox);
@@ -36,4 +37,22 @@ for(const [data,limit,amount] of [['generated','free','€87.87'],['generated','
   assert.equal(nodes.value.textContent,amount);
 }
 assert(nodes.tiers.textContent.includes('2 to 15'));
-console.log('PASS: exchange, reset, pooled scenarios, incident limits and tier sensitivity.');
+
+assert.equal(nodes.meanGain.textContent,'€20.35');
+assert.equal(nodes.numberChanged.textContent,'162 / 4,000');
+assert.equal(nodes.numberWorse.textContent,'0 / 162 (0.0%)');
+assert(nodes.pairNote.innerHTML.includes('€17.61'));
+for (const [key,n,w] of [['bands5',1097,477],['bands10',107,25],['bands20',1,0],['omit',0,0],['full',17,0],['coupled',162,0]]) {
+ sandbox.selectModel(key);
+ assert.equal(nodes.numberChanged.textContent, n.toLocaleString('en-GB')+' / 4,000');
+ assert(n ? nodes.numberWorse.textContent.startsWith(w+' / ') : nodes.numberWorse.textContent==='No revisions');
+}
+sandbox.selectModel('bands5');
+assert(nodes.numberWorse.textContent.includes('43.5%'));
+nodes.cap.value='100'; events['cap:change']();
+assert(nodes.verdict.textContent.includes('meets the selected limit'));
+events['reset:click']();
+assert(nodes.verdict.textContent.includes('Keep the current list'));
+nodes.limit.value='free'; events['limit:change']();
+for(const m of ['£130.73','£133.18','£132.82'])assert(nodes.global.textContent.includes(m));
+console.log('PASS: six risk models, paired effect, limits, audit scenarios, one exchange, reset and tier optimization.');

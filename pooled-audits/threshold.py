@@ -25,13 +25,13 @@ def main():
                 keep=np.array([float(x['nominal'])>=cutoff if policy=='plug' else int(x['change']) for x in test])
                 d=dict(scenario=sc,policy=policy,cutoff=cutoff,train_changes=k)
                 world={}
-                for field in ('gain','harm','change','floor','recover','fees'):
+                for field in ('gain','harm','change','floor','recover','fees','loss_increase'):
                     world[field]=(np.array([float(x[field]) for x in test])*keep).reshape(40,50).mean(axis=1)
                     for tag,v in zip(['','_lo','_hi'],ci(world[field])):d[field+tag]=v
                 for j in range(40):
                     results.append(dict(scenario=sc,policy=policy,rep=40+j)|{f:v[j] for f,v in world.items()})
                 summary.append(d)
-                print(sc,policy,*[round(d[x],4) for x in ('cutoff','train_changes','gain','gain_lo','gain_hi','harm','change','floor','recover','fees')])
+                print(sc,policy,*[round(d[x],4) for x in ('cutoff','train_changes','gain','gain_lo','gain_hi','harm','change','floor','recover','fees','loss_increase')])
     write('threshold.csv',summary);write('threshold_worlds.csv',results)
     g=read('guard.csv')
     a=read('audit_stats.csv')

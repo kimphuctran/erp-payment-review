@@ -87,7 +87,7 @@ def run_rep(rep, empirical=False):
                             audit=nq,policy=name,gain=actual,paid=paid,change=int(swap>0),swaps=swap,harm=int(actual< -1.e-7),
                             miss=int(violation),cover=int(covered),floor=score,credit=benefit,
                             fragile=int(score>1e-8 and score<=benefit+1e-8),tolerance=radius,
-                            recover=(p*L*trueq)[u].sum()-(p*L*trueq)[b].sum(),fees=fee,
+                            loss_increase=int((p*L*trueq)[u].sum()-(p*L*trueq)[b].sum() < -1e-7),recover=(p*L*trueq)[u].sum()-(p*L*trueq)[b].sum(),fees=fee,
                             nominal=float((ph*L*qhat[h.astype(int)]-a)@(u.astype(int)-b.astype(int)))))
     return arr
 
@@ -95,7 +95,7 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     import itertools
     by=[];stats=[];changes=[];front=[];sample=[];decisions=[]
-    metrics=['gain','paid','change','swaps','harm','miss','cover','floor','credit','fragile','recover','fees']
+    metrics=['gain','paid','change','swaps','harm','miss','cover','floor','credit','fragile','recover','fees','loss_increase']
     with ProcessPoolExecutor(4) as pool:
         for emp in [False,True]:
             for rep,rows in enumerate(pool.map(run_rep,range(REPS),itertools.repeat(emp))):
