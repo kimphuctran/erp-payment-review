@@ -98,7 +98,18 @@ footer{padding-top:15px}
 @media(max-width:760px){.nav{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;overflow:visible}.nav button{font-size:.95rem;padding:11px 0 8px}.nav a{display:none}.by{line-height:1.6}.compare{align-items:flex-start;flex-direction:column;gap:10px}.plotbox{padding:17px 12px}.tag{letter-spacing:.055em}.wrap{width:93%}.inlineLimit{flex-wrap:wrap}.series{gap:6px;padding:10px 7px;font-size:.9rem;grid-template-columns:1.15fr 1.65fr 62px 56px}.series.head{padding:3px 7px 6px;font-size:.8rem}body{overflow-wrap:break-word}h1{font-size:2.05rem}h1 span{font-size:.67em}.brand{gap:5px}.brand b{gap:7px}.brand .status,.by{font-size:.835rem}.steps{font-size:.8rem}}
 @media(max-width:520px){.series{grid-template-columns:minmax(0,1fr) 65px 66px;gap:7px 6px}.series .scale{display:none}.series .track{grid-row:2;grid-column:1/4;height:9px}.legend{gap:4px 10px;font-size:.83rem;margin-bottom:12px}.plotbox .note{margin-top:6px}.brand .status{font-size:.8rem}.brand b{font-size:.82rem}h1{font-size:1.85rem}.nav button{font-size:.9rem}main{padding-top:18px}.by{margin-top:11px;padding-bottom:14px}.controls label{min-width:0}.readout{padding:17px}.inlineLimit select{width:100%}.facts .small{font-size:.855rem}}
 @media(prefers-reduced-motion:no-preference){.series,.nav button{transition:background .12s,border-color .12s}}
-</style></head><body>
+</style><style>
+.kpt-picker{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:0 auto;max-width:1280px;padding:8px 16px;font:600 14px/1.4 system-ui,sans-serif;color:#173653}
+.kpt-picker select{font:inherit;text-transform:none;letter-spacing:normal;color:inherit;background:white;border:1px solid #8a9eae;border-radius:6px;min-height:36px;width:auto;max-width:100%;padding:5px 10px;cursor:pointer}
+.kpt-picker select:focus-visible{outline:3px solid #21909c;outline-offset:2px}
+@media print{.kpt-picker{display:none}}
+.kpt-picker select{min-width:0;appearance:auto}
+.nav,.controls,.legend{flex-wrap:wrap}
+.series span,.series b,.facts div{min-width:0;overflow-wrap:anywhere}
+
+</style>
+</head><body>
+<label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select></label>
 <header><div class="wrap">
 <div class="brand"><b><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" stroke="#92d6c1"/><path d="M6 22L13 15L17 19L26 9" stroke="#92d6c1" stroke-width="2.2"/><path d="M18 9H26V17" stroke="#fff" stroke-width="2"/></svg>ERP payment review</b><span class="status">Under review</span></div>
 <h1>When should an ERP payment review list change? <span>Evidence from pooled audits and limits on cyber losses</span></h1>
@@ -307,4 +318,212 @@ for(const id of ['amounts','limit'])el(id).addEventListener('change',guard);
 el('auditCSV').addEventListener('click',()=>download(tables.audit,'audit-results.csv'));
 el('securityCSV').addEventListener('click',()=>download(tables.guard,'incident-limits.csv'));
 render();audit();guard();
-</script></body></html>
+</script><script>
+/* Local interface messages. # represents one value computed by the model. */
+(() => {
+  const names = {en:'English',fr:'Français',vi:'Tiếng Việt',nl:'Nederlands'};
+  const messages = {
+    "When should an ERP payment review list change? Evidence from pooled audits and limits on cyber losses · Under review": ["Quand modifier la liste de contrôle des paiements ERP ? Audits groupés et plafonds de pertes cyber · En évaluation", "Khi nào nên đổi danh sách kiểm tra thanh toán ERP? Kiểm toán gộp và giới hạn tổn thất mạng · Đang thẩm định", "Wanneer de ERP-betaalcontrolelijst wijzigen? Gepoolde audits en grenzen aan cyberverliezen · In beoordeling"],
+    "ERP payment review": ["Contrôle des paiements ERP", "Kiểm tra thanh toán ERP", "ERP-betalingscontrole"],
+    "Under review": ["En évaluation", "Đang thẩm định", "In beoordeling"],
+    "When should an ERP payment review list change?": ["Quand modifier la liste de contrôle des paiements ERP ?", "Khi nào nên đổi danh sách kiểm tra thanh toán ERP?", "Wanneer moet de ERP-betaalcontrolelijst veranderen?"],
+    "Evidence from pooled audits and limits on cyber losses": ["Résultats d’audits groupés et plafonds de pertes cyber", "Bằng chứng từ kiểm toán gộp và giới hạn tổn thất mạng", "Bewijs uit gepoolde audits en grenzen aan cyberverliezen"],
+    "Research views": ["Vues de l’étude", "Các góc nhìn nghiên cứu", "Onderzoeksweergaven"],
+    "Risk models": ["Modèles de risque", "Mô hình rủi ro", "Risicomodellen"],
+    "One exchange": ["Un échange", "Một hoán đổi", "Eén wissel"],
+    "Audit results": ["Résultats d’audit", "Kết quả kiểm toán", "Auditresultaten"],
+    "Incident limits": ["Plafonds de pertes", "Giới hạn sự cố", "Incidentlimieten"],
+    "Source code": ["Code source", "Mã nguồn", "Broncode"],
+    "Continuous risks · # simulated batches · # independent replications": ["Risques continus · # lots simulés · # répétitions indépendantes", "Rủi ro liên tục · # lô mô phỏng · # lần lặp độc lập", "Continue risico’s · # gesimuleerde batches · # onafhankelijke herhalingen"],
+    "Which payments can change places without increasing risk?": ["Quels paiements permuter sans accroître le risque ?", "Có thể đổi chỗ khoản thanh toán nào mà không tăng rủi ro?", "Welke betalingen kunnen wisselen zonder extra risico?"],
+    "Each method targets zero increase in expected incident loss. Select a row to compare how often it revises a list and what happens to the payments that change places.": ["Chaque méthode vise à éviter toute hausse de perte attendue liée aux incidents. Sélectionnez une ligne pour voir la fréquence des révisions et leur effet sur les paiements échangés.", "Mỗi phương pháp nhằm tránh tăng tổn thất kỳ vọng do sự cố. Chọn dòng để so sánh tần suất sửa danh sách và kết quả của các khoản đổi chỗ.", "Elke methode beoogt geen stijging van verwacht incidentverlies. Kies een rij om de frequentie van herziening en de gevolgen voor gewisselde betalingen te vergelijken."],
+    "Revised lists by risk model": ["Listes révisées par modèle", "Danh sách điều chỉnh theo mô hình", "Herziene lijsten per risicomodel"],
+    "Incident loss unchanged or lower": ["Perte stable ou moindre", "Tổn thất không đổi hoặc giảm", "Gelijk of lager incidentverlies"],
+    "Higher incident loss": ["Perte accrue", "Tổn thất tăng", "Hoger incidentverlies"],
+    "Risk model": ["Modèle de risque", "Mô hình rủi ro", "Risicomodel"],
+    "Revised": ["Révisées", "Đã sửa", "Herzien"],
+    "Higher loss": ["Hausse", "Lỗ tăng", "Meer verlies"],
+    "Select a risk model": ["Choisir un modèle", "Chọn mô hình rủi ro", "Kies een risicomodel"],
+    "The first three models group scores into bands. The last three use a fitted logistic model. Counts refer to expected incident loss, independent of review costs.": ["Les trois premiers modèles regroupent les scores en tranches. Les trois autres ajustent une régression logistique. Les comptes portent sur la perte attendue liée aux incidents, hors coûts de contrôle.", "Ba mô hình đầu chia điểm thành các dải. Ba mô hình sau dùng hồi quy logistic đã khớp. Số đếm xét tổn thất kỳ vọng do sự cố, độc lập với chi phí kiểm tra.", "De eerste drie modellen groeperen scores in klassen. De laatste drie gebruiken een geschat logistisch model. Aantallen betreffen verwacht incidentverlies, los van controlekosten."],
+    "Mean net gain per batch": ["Gain net moyen par lot", "Lợi ích ròng trung bình mỗi lô", "Gemiddelde nettowinst per batch"],
+    "Lists revised": ["Listes révisées", "Danh sách đã sửa", "Herziene lijsten"],
+    "Higher total cost": ["Coût total accru", "Tổng chi phí tăng", "Hogere totale kosten"],
+    "Gain below its bound": ["Gain sous la borne", "Lợi ích dưới cận", "Winst onder grens"],
+    "Export model results · CSV": ["Exporter les résultats · CSV", "Xuất kết quả mô hình · CSV", "Modelresultaten exporteren · CSV"],
+    "How to interpret the comparison": ["Interpréter la comparaison", "Cách diễn giải so sánh", "De vergelijking interpreteren"],
+    "The same # simulated populations are used for each model, with # payment batches per population. Each batch contains # requests, eight review slots and at most four replacements. Means include unchanged lists. The event counts can overlap. A zero count is an observation in this experiment, not a guarantee about future payments.": ["Chaque modèle utilise les mêmes # populations simulées de # lots chacune. Un lot comprend # demandes, huit contrôles et quatre remplacements au plus. Les moyennes incluent les listes inchangées. Les événements peuvent se recouper. Un compte nul observé ici ne garantit rien pour les paiements futurs.", "Mỗi mô hình dùng cùng # quần thể mô phỏng, mỗi quần thể # lô thanh toán. Mỗi lô có # yêu cầu, tám suất kiểm tra và tối đa bốn thay thế. Trung bình tính cả danh sách không đổi. Các sự kiện có thể trùng nhau. Số đếm bằng không chỉ là quan sát, không đảm bảo cho tương lai.", "Elk model gebruikt dezelfde # gesimuleerde populaties met elk # betaalbatches. Elke batch heeft # aanvragen, acht controleplaatsen en maximaal vier vervangingen. Gemiddelden omvatten ongewijzigde lijsten. Gebeurtenissen kunnen overlappen. Nul waarnemingen geven geen garantie voor toekomstige betalingen."],
+    "The individual and pair bounds use the same correctly specified logistic model. The pair method keeps the best proposal based on individual intervals and also tests every feasible single swap using shared estimation error. Each model needs stable audit and reference data. With the interaction omitted, the stated coverage guarantee no longer applies.": ["Les bornes individuelles et par paire utilisent le même modèle logistique bien spécifié. La méthode par paire conserve la meilleure proposition individuelle et teste aussi chaque échange simple réalisable en tenant compte de l’erreur commune. Il faut des données d’audit et de référence stables. Omettre l’interaction invalide la garantie de couverture.", "Cận riêng và cận cặp dùng cùng mô hình logistic đúng đặc tả. Phương pháp cặp giữ đề xuất tốt nhất dựa trên khoảng riêng và thử mọi hoán đổi đơn khả thi với sai số ước tính chung. Cần dữ liệu kiểm toán và tham chiếu ổn định. Bỏ tương tác làm mất bảo đảm độ bao phủ.", "Individuele en paargrenzen gebruiken hetzelfde correct gespecificeerde logistische model. De paarmethode behoudt het beste voorstel uit individuele intervallen en test elke haalbare enkele wissel met gedeelde schattingsfout. Audit- en referentiegegevens moeten stabiel zijn. Zonder interactie vervalt de dekkingsgarantie."],
+    "For five bands, the entering payments have risks # percentage points below the estimated band mean on average. The payments leaving the list are # points above it. This selection effect can make the exchange look safer than it is.": ["Avec cinq tranches, les paiements entrants se situent en moyenne # points de pourcentage sous la moyenne estimée de leur tranche et les sortants # points au-dessus. Cette sélection peut faire paraître l’échange trop sûr.", "Với năm dải, rủi ro khoản vào thấp hơn trung bình dải ước tính # điểm phần trăm, còn khoản ra cao hơn # điểm. Hiệu ứng chọn lọc này có thể khiến hoán đổi có vẻ an toàn hơn thực tế.", "Bij vijf klassen liggen binnenkomende risico’s gemiddeld # procentpunt onder het geschatte klassegemiddelde en uitgaande # punten erboven. Daardoor kan de wissel veiliger lijken dan hij is."],
+    "Worked example": ["Exemple détaillé", "Ví dụ minh họa", "Uitgewerkt voorbeeld"],
+    "Should a critical supplier give up its review slot?": ["Un fournisseur critique doit-il céder sa place ?", "Nhà cung cấp trọng yếu có nên nhường suất kiểm tra?", "Moet een kritieke leverancier zijn controleplaats afstaan?"],
+    "One in four incidents involves a critical supplier. The team prevents #% of incidents overall. Change the gap between groups while holding that average fixed.": ["Un incident sur quatre concerne un fournisseur critique. L’équipe prévient # % des incidents. Modifiez l’écart entre groupes à moyenne constante.", "Một phần tư sự cố liên quan đến nhà cung cấp trọng yếu. Nhóm ngăn được #% sự cố. Đổi chênh lệch giữa hai nhóm nhưng giữ nguyên trung bình.", "Een op de vier incidenten betreft een kritieke leverancier. Het team voorkomt #% van de incidenten. Verander het groepsverschil bij gelijkblijvend gemiddelde."],
+    "Critical minus ordinary success": ["Réussite · critique moins ordinaire", "Tỷ lệ thành công · trọng yếu trừ thông thường", "Succes · kritiek min gewoon"],
+    "# pp": ["# pp", "# đpt", "# pp"],
+    "Equal rates": ["Taux égaux", "Tỷ lệ bằng nhau", "Gelijke percentages"],
+    "+# pp": ["+# pp", "+# đpt", "+# pp"],
+    "Ordinary supplier": ["Fournisseur ordinaire", "Nhà cung cấp thường", "Gewone leverancier"],
+    "Critical supplier": ["Fournisseur critique", "Nhà cung cấp trọng yếu", "Kritieke leverancier"],
+    "Pooled success rate": ["Taux de réussite global", "Tỷ lệ thành công gộp", "Gepoold succespercentage"],
+    "Allowed increase in incident loss": ["Hausse de perte autorisée", "Mức tăng tổn thất cho phép", "Toegestane stijging incidentverlies"],
+    "No limit": ["Sans plafond", "Không giới hạn", "Geen limiet"],
+    "An extra check costs €# on the current payment and €# on its replacement. Their expected exposures are €# and €#. Gaps are in percentage points (pp).": ["Le contrôle supplémentaire coûte # € pour le paiement actuel et # € pour son remplaçant. Les expositions attendues sont de # € et # €. Les écarts sont en points de pourcentage (pp).", "Kiểm tra bổ sung tốn # € cho khoản hiện tại và # € cho khoản thay thế. Mức phơi nhiễm kỳ vọng là # € và # €. Chênh lệch tính bằng điểm phần trăm (đpt).", "Een extra controle kost €# voor de huidige betaling en €# voor de vervanger. De verwachte blootstellingen zijn €# en €#. Verschillen staan in procentpunten (pp)."],
+    "Net gain from switching": ["Gain net de l’échange", "Lợi ích ròng khi đổi", "Nettowinst door wissel"],
+    "Reset": ["Réinitialiser", "Đặt lại", "Herstellen"],
+    "Gain declines from # euros to minus # euros as the gap rises from minus # to plus # percentage points.": ["Le gain passe de # à moins # euros quand l’écart passe de moins # à plus # points.", "Lợi ích giảm từ # euro xuống âm # euro khi chênh lệch tăng từ âm # lên dương # điểm phần trăm.", "De winst daalt van # euro tot min # euro als het verschil stijgt van min # tot plus # procentpunt."],
+    "The exchange breaks even at a gap of # percentage points.": ["L’échange est neutre à # points de pourcentage d’écart.", "Hoán đổi hòa vốn khi chênh lệch là # điểm phần trăm.", "De wissel speelt quitte bij # procentpunt verschil."],
+    "Review costs saved": ["Économie de contrôle", "Chi phí kiểm tra tiết kiệm", "Bespaarde controlekosten"],
+    "Extra incident loss prevented": ["Perte supplémentaire évitée", "Tổn thất ngăn thêm", "Extra voorkomen incidentverlies"],
+    "How the exchange is calculated": ["Calcul de l’échange", "Cách tính hoán đổi", "De wissel berekenen"],
+    "Let t be the gap in proportions. Success is # − #t for ordinary suppliers and # + #t for critical suppliers. The added expected loss prevented is # − #t euros. Adding the €# review saving gives €# − #t. Mandatory controls remain in place.": ["Soit t l’écart en proportion. La réussite vaut # − #t pour les fournisseurs ordinaires et # + #t pour les critiques. La perte supplémentaire évitée vaut # − #t euros. Avec # € économisés sur le contrôle, le gain vaut # − #t euros. Les contrôles obligatoires demeurent.", "Gọi t là chênh lệch dạng tỷ lệ. Xác suất thành công bằng # − #t cho bên thường và # + #t cho bên trọng yếu. Tổn thất kỳ vọng ngăn thêm là # − #t euro. Cộng # € tiết kiệm kiểm tra được # − #t euro. Vẫn giữ kiểm tra bắt buộc.", "Neem t als fractieverschil. Succes is # − #t voor gewone en # + #t voor kritieke leveranciers. Extra voorkomen verwacht verlies is # − #t euro. Met €# bespaarde controlekosten wordt dat # − #t euro. Verplichte controles blijven gelden."],
+    "# simulated batches · # independent replications": ["# lots simulés · # répétitions indépendantes", "# lô mô phỏng · # lần lặp độc lập", "# gesimuleerde batches · # onafhankelijke herhalingen"],
+    "What does a pooled audit leave out?": ["Que masque un audit groupé ?", "Kiểm toán gộp bỏ sót điều gì?", "Wat blijft buiten beeld bij een gepoolde audit?"],
+    "Every scenario below has the same pooled verification rate of #%. Each audit design uses # confirmed incidents. Select which group is easier to verify to see how the same decisions perform.": ["Le taux global de vérification reste à # %. Chaque plan d’audit utilise # incidents confirmés. Choisissez le groupe le plus facile à vérifier et observez les mêmes décisions.", "Mọi kịch bản có tỷ lệ xác minh gộp #%. Mỗi thiết kế kiểm toán dùng # sự cố đã xác nhận. Chọn nhóm dễ xác minh hơn để xem kết quả của cùng quyết định.", "Alle scenario’s hebben een gepoold controlepercentage van #%. Elke auditopzet gebruikt # bevestigde incidenten. Kies welke groep makkelijker te controleren is en vergelijk dezelfde beslissingen."],
+    "True success by supplier group": ["Réussite réelle par groupe", "Tỷ lệ thành công thực theo nhóm", "Werkelijk succes per groep"],
+    "Both groups #%": ["Deux groupes à # %", "Cả hai nhóm #%", "Beide groepen #%"],
+    "Ordinary #% · Critical #%": ["Ordinaire # % · Critique # %", "Thường #% · Trọng yếu #%", "Gewoon #% · Kritiek #%"],
+    "Simulation results": ["Résultats simulés", "Kết quả mô phỏng", "Simulatieresultaten"],
+    "Audit assumption": ["Hypothèse d’audit", "Giả định kiểm toán", "Auditaanname"],
+    "Mean gain": ["Gain moyen", "Lợi ích trung bình", "Gemiddelde winst"],
+    "#% interval": ["Intervalle à # %", "Khoảng #%", "#%-interval"],
+    "Lists changed": ["Listes modifiées", "Danh sách thay đổi", "Gewijzigde lijsten"],
+    "Total cost rises": ["Coût total accru", "Tổng chi phí tăng", "Kostenstijging"],
+    "Below bound": ["Sous la borne", "Dưới cận", "Onder grens"],
+    "Mean lower bound": ["Borne inférieure moyenne", "Cận dưới trung bình", "Gemiddelde ondergrens"],
+    "Download audit results · CSV": ["Télécharger les audits · CSV", "Tải kết quả kiểm toán · CSV", "Auditresultaten downloaden · CSV"],
+    "How to read the results": ["Lire les résultats", "Cách đọc kết quả", "De resultaten lezen"],
+    "A gap limit bounds the absolute difference between the two group success rates. The first five policies see only pooled data. The split policy uses # incidents for each of two routes and two supplier groups. The pooled policies keep decisions fixed across scenarios. Negative gain means higher expected cost. All means include unchanged batches.": ["Le plafond limite l’écart absolu entre les taux de réussite. Les cinq premières stratégies utilisent uniquement les données groupées. L’audit séparé utilise # incidents par combinaison des deux circuits et des deux groupes. Les stratégies groupées gardent les mêmes décisions entre scénarios. Un gain négatif traduit un coût attendu supérieur. Les moyennes incluent les lots inchangés.", "Giới hạn chênh lệch chặn độ lệch tuyệt đối giữa tỷ lệ thành công hai nhóm. Năm chính sách đầu chỉ dùng dữ liệu gộp. Chính sách tách dùng # sự cố cho mỗi tổ hợp hai luồng và hai nhóm. Quyết định gộp không đổi giữa các kịch bản. Lợi ích âm nghĩa là chi phí kỳ vọng cao hơn. Trung bình gồm cả lô không đổi.", "De limiet begrenst het absolute verschil in succespercentages. De eerste vijf strategieën gebruiken alleen gepoolde gegevens. De gesplitste strategie gebruikt # incidenten per combinatie van twee routes en twee groepen. Gepoolde beslissingen blijven gelijk tussen scenario’s. Negatieve winst betekent hogere verwachte kosten. Gemiddelden omvatten ongewijzigde batches."],
+    "Stable verification · # confirmed incidents per route": ["Vérification stable · # incidents confirmés par circuit", "Xác minh ổn định · # sự cố xác nhận mỗi luồng", "Stabiele controle · # bevestigde incidenten per route"],
+    "How much can expected incident loss increase?": ["De combien la perte attendue peut-elle augmenter ?", "Tổn thất kỳ vọng do sự cố có thể tăng bao nhiêu?", "Hoeveel mag het verwachte incidentverlies stijgen?"],
+    "Set a per-batch limit on extra expected incident loss. A value of zero requires evidence that a revision preserves the existing level of protection.": ["Fixez un plafond de perte attendue supplémentaire par lot. À zéro, chaque révision doit démontrer qu’elle préserve la protection existante.", "Đặt giới hạn tăng tổn thất kỳ vọng mỗi lô. Giới hạn bằng 0 đòi hỏi bằng chứng điều chỉnh vẫn giữ mức bảo vệ hiện tại.", "Stel per batch een limiet aan extra verwacht incidentverlies. Bij nul is bewijs nodig dat de herziening het beschermingsniveau behoudt."],
+    "Payment amounts": ["Montants des paiements", "Số tiền thanh toán", "Betaalbedragen"],
+    "Generated · # trials": ["Simulés · # essais", "Mô phỏng · # thử nghiệm", "Gegenereerd · # proeven"],
+    "Public ledger · # trials": ["Registre public · # essais", "Sổ công khai · # thử nghiệm", "Openbaar register · # proeven"],
+    "Incident limit": ["Plafond de perte", "Giới hạn sự cố", "Incidentlimiet"],
+    "Limit": ["Plafond", "Giới hạn", "Limiet"],
+    "Net gain": ["Gain net", "Lợi ích ròng", "Nettowinst"],
+    "Download limit results · CSV": ["Télécharger les résultats par plafond · CSV", "Tải kết quả theo giới hạn · CSV", "Limietresultaten downloaden · CSV"],
+    "Where do the amounts come from?": ["Origine des montants", "Nguồn gốc các khoản tiền", "Herkomst van bedragen"],
+    "The # positive Purchase Ledger amounts cover April to November # in the": ["Les # montants positifs du registre des achats couvrent avril à novembre # dans la", "Từ tháng 4 đến tháng 11, có # khoản dương trong sổ mua hàng năm # theo", "De # positieve inkoopbedragen betreffen april tot november # in de"],
+    "public expenditure disclosure": ["publication des dépenses", "công bố chi tiêu công", "openbare uitgavenstaat"],
+    "of Great Aycliffe Town Council. No information about its review practices or incidents is used. The comparison keeps the amounts and months fixed and simulates all other inputs. Currencies are separate scenario units.": ["de Great Aycliffe Town Council. Aucune donnée sur ses contrôles ou incidents n’est utilisée. Les montants et mois sont fixes, les autres entrées simulées. Chaque devise relève d’un scénario distinct.", "của Great Aycliffe Town Council. Không dùng dữ liệu về kiểm tra hay sự cố của hội đồng. Giữ nguyên số tiền và tháng, mô phỏng các đầu vào khác. Mỗi loại tiền thuộc một kịch bản riêng.", "van Great Aycliffe Town Council. Er worden geen gegevens over controles of incidenten van de raad gebruikt. Bedragen en maanden blijven vast, andere invoer is gesimuleerd. Valuta’s horen bij aparte scenario’s."],
+    "Code and simulation data": ["Code et données simulées", "Mã và dữ liệu mô phỏng", "Code en simulatiegegevens"],
+    "· All incident and verification outcomes are simulated. Intervals measure Monte Carlo uncertainty across replications. This demonstration cannot approve payments.": ["· Incidents et contrôles sont simulés. Les intervalles mesurent l’incertitude Monte-Carlo entre répétitions. Cette démonstration ne peut autoriser aucun paiement.", "· Mọi kết quả sự cố và xác minh đều mô phỏng. Khoảng đo độ bất định Monte Carlo qua các lần lặp. Minh họa này không thể duyệt thanh toán.", "· Alle incidenten en controle-uitkomsten zijn gesimuleerd. Intervallen meten Monte Carlo-onzekerheid over herhalingen. Deze demonstratie kan geen betalingen goedkeuren."],
+    "Five bands": ["Cinq tranches", "Năm dải", "Vijf klassen"],
+    "Ten bands": ["Dix tranches", "Mười dải", "Tien klassen"],
+    "Twenty bands": ["Vingt tranches", "Hai mươi dải", "Twintig klassen"],
+    "Missing interaction": ["Interaction omise", "Thiếu tương tác", "Ontbrekende interactie"],
+    "Individual bounds": ["Bornes individuelles", "Cận riêng", "Individuele grenzen"],
+    "Pair bound": ["Borne par paire", "Cận cặp", "Paargrens"],
+    "Pair bound vs. individual bounds.": ["Borne par paire ou bornes individuelles.", "Cận cặp và cận riêng.", "Paargrens tegenover individuele grenzen."],
+    "With the correctly specified model, revisions rise from # to #. The paired gain is €# per batch (#% interval €# to €#).": ["Avec le modèle bien spécifié, les révisions passent de # à #. Le gain apparié est de # € par lot (intervalle à # % de # à # €).", "Mô hình đúng đặc tả tăng điều chỉnh từ # lên #. Lợi ích ghép cặp là # € mỗi lô (khoảng #% từ # đến # €).", "Bij een correct model stijgen herzieningen van # naar #. De gepaarde winst is €# per batch (#%-interval €# tot €#)."],
+    "#% interval €# to €#": ["Intervalle à # % de # à # €", "Khoảng #% từ # đến # €", "#%-interval €# tot €#"],
+    "The two payments share a fitted risk model. Accounting for their common estimation error allows more revisions under the same loss limit.": ["Les deux paiements partagent le même modèle ajusté. Tenir compte de l’erreur commune permet plus de révisions à plafond constant.", "Hai khoản dùng chung mô hình rủi ro. Tính đến sai số chung cho phép điều chỉnh nhiều hơn với cùng giới hạn.", "Beide betalingen delen een geschat risicomodel. Rekening houden met de gedeelde schattingsfout laat meer herzieningen toe bij dezelfde limiet."],
+    "Success gap (percentage points)": ["Écart de réussite (points)", "Chênh lệch thành công (điểm phần trăm)", "Succesverschil (procentpunten)"],
+    "Keep the current list. The gain is €#, but the added incident loss of €# exceeds the €# limit.": ["Conservez la liste. Le gain est de # €, mais la hausse de perte de # € dépasse le plafond de # €.", "Giữ danh sách. Lợi ích là # € nhưng tổn thất tăng # €, vượt giới hạn # €.", "Behoud de lijst. De winst is €#, maar €# extra incidentverlies overschrijdt de limiet van €#."],
+    "Assume equality": ["Égalité supposée", "Giả định bằng nhau", "Gelijkheid aannemen"],
+    "€# to €#": ["# à # €", "# đến # €", "€# tot €#"],
+    "Gap up to # pp": ["Écart maximal de # pp", "Chênh lệch tối đa # đpt", "Verschil tot # pp"],
+    "Split by group": ["Séparer par groupe", "Tách theo nhóm", "Splitsen per groep"],
+    "Assuming equality changes # lists in every scenario. In this scenario, # of these revisions raise expected total cost. Split audits change # lists.": ["L’égalité supposée modifie # listes dans chaque scénario. Ici, # révisions augmentent le coût total attendu. Les audits séparés modifient # listes.", "Giả định bằng nhau làm đổi # danh sách mỗi kịch bản. Trong trường hợp này, # điều chỉnh làm tăng tổng chi phí kỳ vọng. Kiểm toán tách đổi # danh sách.", "Gelijkheid wijzigt # lijsten in elk scenario. Hier verhogen # wijzigingen de verwachte totale kosten. Gesplitste audits wijzigen # lijsten."],
+    "# of # lists change. Expected incident loss increases in # batches.": ["# listes sur # changent. La perte attendue augmente pour # lots.", "# trong # danh sách thay đổi. Tổn thất kỳ vọng tăng ở # lô.", "# van # lijsten veranderen. Het verwachte incidentverlies stijgt in # batches."],
+    "With a zero limit, assuming one common incident probability within each risk tier increases revisions from # to # among the same candidate lists. Mean net gain then reaches €# per batch.": ["À plafond nul, supposer un risque commun par tranche fait passer les révisions de # à # parmi les mêmes candidats. Le gain net moyen atteint # € par lot.", "Với giới hạn 0, giả định cùng xác suất sự cố trong mỗi tầng rủi ro tăng số điều chỉnh từ # lên # trên cùng danh sách ứng viên. Lợi ích ròng trung bình đạt # € mỗi lô.", "Bij limiet nul verhoogt een gedeelde incidentkans per risicoklasse het aantal herzieningen van # tot # bij dezelfde kandidaten. De gemiddelde nettowinst bereikt €# per batch."],
+    "At this limit, mean gain is €# with separate risk intervals, €# when rescoring the original candidates with shared tier risks, and €# when optimizing over all feasible lists. The optimizer maximizes the lower bound on gain.": ["À ce plafond, le gain moyen atteint # € avec des intervalles séparés, # € après réévaluation des candidats avec risques communs par tranche et # € en optimisant toutes les listes admissibles. L’optimisation maximise la borne inférieure du gain.", "Ở giới hạn này, lợi ích trung bình là # € với khoảng rủi ro riêng, # € khi chấm lại ứng viên theo rủi ro chung từng tầng và # € khi tối ưu trên mọi danh sách khả thi. Mục tiêu là tối đa hóa cận dưới lợi ích.", "Bij deze limiet is de gemiddelde winst €# met aparte intervallen, €# na herscore van kandidaten met gedeelde klasserisico’s en €# bij optimalisatie over alle haalbare lijsten. De optimalisatie maximaliseert de ondergrens van de winst."],
+    "Group averages hide large risk differences within a band. The selected replacements tend to be safer than their band averages, leaving some riskier payments unchecked.": ["Les moyennes masquent des écarts de risque importants. Les entrants sont souvent plus sûrs que leur tranche, ce qui laisse des paiements plus risqués sans contrôle.", "Trung bình che khuất chênh lệch rủi ro lớn trong dải. Khoản thay thế thường an toàn hơn trung bình dải, khiến một số khoản rủi ro hơn không được kiểm tra.", "Gemiddelden verbergen grote verschillen binnen een klasse. Vervangers zijn vaak veiliger dan het klassegemiddelde, waardoor risicovollere betalingen ongecontroleerd blijven."],
+    "Finer groups reduce the number of revisions. Some payments still differ enough from their group averages to increase expected incident loss.": ["Des tranches plus fines réduisent les révisions. Certains paiements s’écartent encore assez de la moyenne pour accroître la perte attendue.", "Dải hẹp hơn làm giảm điều chỉnh. Một số khoản vẫn lệch đủ xa trung bình nhóm để tăng tổn thất kỳ vọng.", "Fijnere klassen verminderen herzieningen. Sommige betalingen wijken nog genoeg af van het gemiddelde om het verwachte verlies te verhogen."],
+    "#% interval −€# to €#": ["Intervalle à # % de −# à # €", "Khoảng #% từ −# đến # €", "#%-interval −€# tot €#"],
+    "With fewer reference cases per band, the policy accepts only one revision. One outcome provides little evidence about performance on other batches.": ["Avec moins de références par tranche, une seule révision est acceptée. Ce cas renseigne peu sur les autres lots.", "Ít mẫu tham chiếu mỗi dải khiến chỉ một điều chỉnh được chấp nhận. Một kết quả cho ít bằng chứng về các lô khác.", "Met minder referenties per klasse wordt maar één wijziging aanvaard. Dat zegt weinig over andere batches."],
+    "No revisions": ["Aucune révision", "Không điều chỉnh", "Geen herzieningen"],
+    "The fitted model omits the interaction between two warning signs. It retains all incumbent lists. Its coverage guarantee does not apply.": ["Le modèle omet l’interaction de deux alertes. Il conserve toutes les listes initiales. Sa garantie de couverture ne s’applique plus.", "Mô hình bỏ tương tác giữa hai dấu hiệu cảnh báo, giữ mọi danh sách hiện tại và không còn bảo đảm độ bao phủ.", "Het model mist de interactie tussen twee waarschuwingen. Alle bestaande lijsten blijven gelden. De dekkingsgarantie vervalt."],
+    "Separate risk intervals treat the two payments conservatively, even when their estimation errors move together.": ["Les intervalles séparés traitent les deux paiements avec prudence, même si leurs erreurs d’estimation évoluent ensemble.", "Khoảng rủi ro riêng đánh giá hai khoản một cách thận trọng, kể cả khi sai số ước tính biến động cùng nhau.", "Aparte intervallen behandelen beide betalingen conservatief, zelfs wanneer de schattingsfouten samen bewegen."],
+    "The switch meets the selected limit and reduces expected total cost without increasing incident loss.": ["L’échange respecte le plafond et réduit le coût total attendu sans accroître la perte liée aux incidents.", "Hoán đổi đáp ứng giới hạn, giảm tổng chi phí kỳ vọng mà không tăng tổn thất sự cố.", "De wissel voldoet aan de limiet en verlaagt de verwachte totale kosten zonder extra incidentverlies."],
+    "The switch meets the selected limit. Expected incident loss rises by €# and net cost falls by €#.": ["L’échange respecte le plafond. La perte attendue augmente de # € et le coût net baisse de # €.", "Hoán đổi đạt giới hạn. Tổn thất kỳ vọng tăng # € và chi phí ròng giảm # €.", "De wissel voldoet aan de limiet. Het verwachte verlies stijgt met €# en de nettokosten dalen met €#."],
+    "Keep the current list. Switching does not reduce expected total cost.": ["Conservez la liste. L’échange ne réduit pas le coût total attendu.", "Giữ danh sách hiện tại. Hoán đổi không giảm tổng chi phí kỳ vọng.", "Behoud de lijst. De wissel verlaagt de verwachte totale kosten niet."],
+    "−£# to £#": ["−# à # £", "−# đến # £", "−£# tot £#"],
+    "£# to £#": ["# à # £", "# đến # £", "£# tot £#"],
+    "Select zero or no limit to compare the original rules with global optimization under common tier risks.": ["Sélectionnez zéro ou aucun plafond pour comparer les règles initiales à l’optimisation globale avec risques communs par tranche.", "Chọn 0 hoặc không giới hạn để so sánh quy tắc gốc với tối ưu toàn cục theo rủi ro chung từng tầng.", "Kies nul of geen limiet om de oorspronkelijke regels te vergelijken met globale optimalisatie bij gedeelde klasserisico’s."],
+    "−€# to €#": ["−# à # €", "−# đến # €", "−€# tot €#"],
+    "−€# to −€#": ["−# à −# €", "−# đến −# €", "−€# tot −€#"],
+    "−£# to −£#": ["−# à −# £", "−# đến −# £", "−£# tot −£#"],
+    "Five bands, # revised, # with higher incident loss": ["Cinq tranches, # révisions dont # avec perte accrue", "Năm dải, # điều chỉnh, # tăng tổn thất", "Vijf klassen, # herzieningen, # met hoger verlies"],
+    "Ten bands, # revised, # with higher incident loss": ["Dix tranches, # révisions dont # avec perte accrue", "Mười dải, # điều chỉnh, # tăng tổn thất", "Tien klassen, # herzieningen, # met hoger verlies"],
+    "Twenty bands, # revised, # with higher incident loss": ["Vingt tranches, # révisions dont # avec perte accrue", "Hai mươi dải, # điều chỉnh, # tăng tổn thất", "Twintig klassen, # herzieningen, # met hoger verlies"],
+    "Missing interaction, # revised, # with higher incident loss": ["Interaction omise, # révisions dont # avec perte accrue", "Thiếu tương tác, # điều chỉnh, # tăng tổn thất", "Ontbrekende interactie, # herzieningen, # met hoger verlies"],
+    "Individual bounds, # revised, # with higher incident loss": ["Bornes individuelles, # révisions dont # avec perte accrue", "Cận riêng, # điều chỉnh, # tăng tổn thất", "Individuele grenzen, # herzieningen, # met hoger verlies"],
+    "Pair bound, # revised, # with higher incident loss": ["Borne par paire, # révisions dont # avec perte accrue", "Cận cặp, # điều chỉnh, # tăng tổn thất", "Paargrens, # herzieningen, # met hoger verlies"],
+    "With a zero limit, assuming one common incident probability within each risk tier increases revisions from # to # among the same candidate lists. Mean net gain then reaches £# per batch.": ["À plafond nul, supposer un risque commun par tranche fait passer les révisions de # à # parmi les mêmes candidats. Le gain net moyen atteint # £ par lot.", "Với giới hạn 0, giả định cùng xác suất sự cố trong mỗi tầng rủi ro tăng số điều chỉnh từ # lên # trên cùng danh sách ứng viên. Lợi ích ròng trung bình đạt # £ mỗi lô.", "Bij limiet nul verhoogt een gedeelde incidentkans per risicoklasse het aantal herzieningen van # tot # bij dezelfde kandidaten. De gemiddelde nettowinst bereikt £# per batch."],
+    "At this limit, mean gain is £# with separate risk intervals, £# when rescoring the original candidates with shared tier risks, and £# when optimizing over all feasible lists. The optimizer maximizes the lower bound on gain.": ["À ce plafond, le gain moyen atteint # £ avec des intervalles séparés, # £ après réévaluation des candidats avec risques communs par tranche et # £ en optimisant toutes les listes admissibles. L’optimisation maximise la borne inférieure du gain.", "Ở giới hạn này, lợi ích trung bình là # £ với khoảng rủi ro riêng, # £ khi chấm lại ứng viên theo rủi ro chung từng tầng và # £ khi tối ưu trên mọi danh sách khả thi. Mục tiêu là tối đa hóa cận dưới lợi ích.", "Bij deze limiet is de gemiddelde winst £# met aparte intervallen, £# na herscore van kandidaten met gedeelde klasserisico’s en £# bij optimalisatie over alle haalbare lijsten. De optimalisatie maximaliseert de ondergrens van de winst."]
+  };
+  const preference = 'kpt-lab-language';
+  const requested = new URL(location.href).searchParams.get('lang');
+  let saved;
+  try { saved = localStorage.getItem(preference); } catch {}
+  const languages = Object.keys(names);
+  let language = [requested, saved, 'en'].find(id => languages.includes(id));
+  const picker = document.querySelector('.kpt-picker select');
+  const label = document.querySelector('.kpt-picker span');
+  function choose() {
+    document.documentElement.lang = language;
+    picker.value = language;
+    label.textContent = ['Language','Langue','Ngôn ngữ','Taal'][languages.indexOf(language)];
+    visit(document.body); visit(document.querySelector("title"));
+  }
+  picker.addEventListener('change', () => {
+    language = picker.value;
+    try { localStorage.setItem(preference, language); } catch {}
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state,'',url);
+    } catch {}
+    choose();
+  });
+  // Track English source text separately from displayed text, without recreating
+  // form controls or changing option values, model parameters or students' answers.
+  const source = new WeakMap();
+  const attrs = ['title','alt','placeholder','aria-label'];
+  function translate(text) {
+    if (language === 'en' || !text || !/[a-zA-Z]/.test(text)) return text;
+    const clean = text.trim().replace(/\s+/g,' ');
+    const values = [];
+    let key = clean.replace(/[−-]?\d+(?:[.,]\d+)*/g, n => {values.push(n);return '#';});
+    let token;
+    
+    const row = Object.hasOwn(messages,key) && messages[key];
+    if (!row) return text;
+    let pos = 0;
+    const result = row[languages.indexOf(language)-1].replace(/#/g, () => values[pos++]).replace(/@/g, () => token);
+    return text.replace(text.trim(), () => result);
+  }
+  function apply(node, attr) {
+    const current = attr ? node.getAttribute(attr) : node.data;
+    const info = source.get(node) || {};
+    const prev = info[attr];
+    const original = prev && prev.shown === current ? prev.original : current;
+    const shown = translate(original);
+    if (shown === current) return;
+    info[attr] = {original, shown};
+    source.set(node, info);
+    if (attr) node.setAttribute(attr, shown);
+    else node.data = shown;
+  }
+  function visit(node) {
+    if (node.nodeType === 3) { apply(node); return; }
+    if (node.nodeType !== 1 || node.matches('script,style,code,pre,textarea,noscript,.kpt-picker')) return;
+    for (const attr of attrs) if (node.hasAttribute(attr)) apply(node, attr);
+    if (node.tagName === 'OPTION' && !node.hasAttribute('value')) node.value = node.value;
+    for (const child of node.childNodes) visit(child);
+  }
+  const watcher = new MutationObserver(records => {
+    for (const record of records) {
+      if (!record.target.isConnected || record.target.parentElement?.closest('.kpt-picker,script,style,code,pre,textarea')) continue;
+      if (record.type === 'attributes') apply(record.target, record.attributeName);
+      else if (record.type === 'characterData') visit(record.target);
+      else for (const child of record.addedNodes) visit(child);
+    }
+  });
+  watcher.observe(document.body,{subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attrs});
+  choose();
+})();
+
+</script>
+</body></html>
