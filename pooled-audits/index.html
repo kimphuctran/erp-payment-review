@@ -109,7 +109,7 @@ footer{padding-top:15px}
 
 </style>
 </head><body>
-<label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select></label>
+<label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select></label>
 <header><div class="wrap">
 <div class="brand"><b><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" stroke="#92d6c1"/><path d="M6 22L13 15L17 19L26 9" stroke="#92d6c1" stroke-width="2.2"/><path d="M18 9H26V17" stroke="#fff" stroke-width="2"/></svg>ERP payment review</b><span class="status">Under review</span></div>
 <h1>When should an ERP payment review list change? <span>Evidence from pooled audits and limits on cyber losses</span></h1>
@@ -453,12 +453,9 @@ render();audit();guard();
     "With a zero limit, assuming one common incident probability within each risk tier increases revisions from # to # among the same candidate lists. Mean net gain then reaches £# per batch.": ["À plafond nul, supposer un risque commun par tranche fait passer les révisions de # à # parmi les mêmes candidats. Le gain net moyen atteint # £ par lot.", "Với giới hạn 0, giả định cùng xác suất sự cố trong mỗi tầng rủi ro tăng số điều chỉnh từ # lên # trên cùng danh sách ứng viên. Lợi ích ròng trung bình đạt # £ mỗi lô.", "Bij limiet nul verhoogt een gedeelde incidentkans per risicoklasse het aantal herzieningen van # tot # bij dezelfde kandidaten. De gemiddelde nettowinst bereikt £# per batch."],
     "At this limit, mean gain is £# with separate risk intervals, £# when rescoring the original candidates with shared tier risks, and £# when optimizing over all feasible lists. The optimizer maximizes the lower bound on gain.": ["À ce plafond, le gain moyen atteint # £ avec des intervalles séparés, # £ après réévaluation des candidats avec risques communs par tranche et # £ en optimisant toutes les listes admissibles. L’optimisation maximise la borne inférieure du gain.", "Ở giới hạn này, lợi ích trung bình là # £ với khoảng rủi ro riêng, # £ khi chấm lại ứng viên theo rủi ro chung từng tầng và # £ khi tối ưu trên mọi danh sách khả thi. Mục tiêu là tối đa hóa cận dưới lợi ích.", "Bij deze limiet is de gemiddelde winst £# met aparte intervallen, £# na herscore van kandidaten met gedeelde klasserisico’s en £# bij optimalisatie over alle haalbare lijsten. De optimalisatie maximaliseert de ondergrens van de winst."]
   };
-  const preference = 'kpt-lab-language';
   const requested = new URL(location.href).searchParams.get('lang');
-  let saved;
-  try { saved = localStorage.getItem(preference); } catch {}
   const languages = Object.keys(names);
-  let language = [requested, saved, 'en'].find(id => languages.includes(id));
+  let language = languages.includes(requested) ? requested : 'en';
   const picker = document.querySelector('.kpt-picker select');
   const label = document.querySelector('.kpt-picker span');
   function choose() {
@@ -469,7 +466,6 @@ render();audit();guard();
   }
   picker.addEventListener('change', () => {
     language = picker.value;
-    try { localStorage.setItem(preference, language); } catch {}
     try {
       const url = new URL(location.href);
       url.searchParams.set('lang', language);
