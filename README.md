@@ -1,5 +1,7 @@
 # ERP Payment Review
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 **Kim Phuc Tran · 2026**
 
 Research implementation and interactive simulator for *When Should an ERP
@@ -58,3 +60,5 @@ The Python exhaustive checks and the browser-side numerical example have been
 executed independently. No production ERP integration, payment approval,
 bank identifier or real transaction data is included. The lower bound is
 conditional on the stated uncertainty set; it is not an unconditional guarantee.
+
+[Explore the separate study on pooled audits](pooled-audits/README.md).
